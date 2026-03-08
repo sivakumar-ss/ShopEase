@@ -1,22 +1,16 @@
-import React, { useState } from "react";
+
 import { Link } from "react-router-dom";
 import {
   FaSearch,
   FaUserCircle,
   FaShoppingCart,
-  FaBoxOpen
-} 
-from "react-icons/fa";
+  FaBoxOpen,
+  FaHome
+} from "react-icons/fa";
 
 import "../../styles/Navbar.css";
 
 const Navbar = () => {
-
-  const [showLoginMenu, setShowLoginMenu] = useState(false);
-
-  const toggleMenu = () => {
-    setShowLoginMenu(!showLoginMenu);
-  };
 
   return (
     <nav className="navbar">
@@ -42,33 +36,23 @@ const Navbar = () => {
       {/* Right Menu */}
       <div className="navbar-right">
 
-        {/* Login Dropdown */}
-        <div className="login-dropdown">
+        {/* Home */}
+        <Link to="/" className="nav-item">
+          <FaHome /> Home
+        </Link>
 
-          <span
-            className="nav-item"
-            onClick={toggleMenu}
-          >
-            <FaUserCircle /> Login
-          </span>
-
-          {showLoginMenu && (
-            <div className="dropdown-menu">
-              <Link to="/login/customer">Customer Login</Link>
-              <Link to="/login/seller">Seller Login</Link>
-              <Link to="/login/admin">Admin Login</Link>
-            </div>
-          )}
-
-        </div>
+        {/* Login */}
+        <Link to="/userlogin" className="nav-item">
+          <FaUserCircle /> Login
+        </Link>
 
         {/* Orders */}
-        <Link to="/my-orders" className="nav-item">
+        <Link to="/placeorder" className="nav-item">
           <FaBoxOpen /> Orders
         </Link>
 
         {/* Cart */}
-        <Link to="/cart" className="nav-item">
+        <Link to="/my-orders" className="nav-item">
           <FaShoppingCart /> Cart
         </Link>
 

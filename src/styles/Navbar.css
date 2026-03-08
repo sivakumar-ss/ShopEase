@@ -121,3 +121,22 @@
   );
   color: white;
 }
+.login-link {
+  display: block;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: rgb(40,40,40);
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+
+/* hover effect */
+.login-link:hover {
+  background: linear-gradient(
+    90deg,
+    rgb(99,102,241),
+    rgb(147,51,234)
+  );
+  color: white;
+}
